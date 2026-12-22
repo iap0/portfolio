@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avaneesh terminal </title>
+<title>Avaneesh terminal</title>
 <link rel="icon" type="image/x-icon" href="terminal.ico">
 <meta name="claude:search" content="A retro CRT terminal portfolio with an AI and cybersecurity theme. Visitors type commands or tap buttons to see summary, skills, projects, achievements, blogs and contact details.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap">
@@ -57,30 +57,41 @@ form:focus-within{box-shadow:inset 0 -2px 0 var(--hi)}
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const ME = {
   name: "Avaneesh",
-  role: "Cybersecurity Engineer (aspiring) · AI + Security",
-  location: "Add your city",
-  sample: true, // set false after replacing the sample entries
-  summary: "Engineer exploring opportunities in cybersecurity, with a focus on enterprise security operations and on how AI can help defenders.",
+  fullName: "Avaneesh Kumar Pandey",
+  role: "Incident Response · Digital Forensics · DFIR · SOC",
+  location: "Bhadohi, Uttar Pradesh, India 221304",
+  summary: "Cybersecurity professional with hands-on experience in incident response, digital forensics, endpoint investigation, SIEM monitoring, EDR, NDR and adversarial exposure validation. Uses Velociraptor and VQL for live endpoint investigation and artifact collection, and OpenAEV to validate adversarial exposures. Exposure to LogRhythm SIEM, CrowdStrike EDR and Darktrace NDR in an enterprise environment.",
   skills: {
-    "Security Ops": [["SIEM and log analysis",3],["Incident response",3],["Vulnerability management",3]],
-    "Network": [["TCP/IP, DNS, HTTP",4],["Firewalls and IDS",3],["Wireshark, Nmap",3]],
-    "Code": [["Python",4],["Bash",3],["SQL",3]],
-    "AI": [["ML anomaly detection",2],["LLM security",2]]
+    "Incident Response & DFIR": ["Incident Response","Digital Forensics","Endpoint Investigation","Live Endpoint Analysis","Forensic Artifact Analysis","Security Investigation"],
+    "Tools & Platforms": ["Velociraptor","VQL","OpenAEV","LogRhythm SIEM","CrowdStrike EDR","Darktrace NDR"],
+    "Cybersecurity": ["Security Operations","Threat Detection","Security Monitoring","Adversarial Exposure Validation","Network Security","Cryptography"],
+    "Programming & Data": ["Python","SQL","Java"],
+    "Additional": ["Machine Learning","Deep Learning"]
   },
   projects: [
-    {name:"PhishNet", stack:"Python, scikit-learn", about:"Classifies phishing URLs from lexical features.", detail:"Extracts URL features, trains a random forest and explains each verdict.", link:""},
-    {name:"LogHawk", stack:"Python, Sigma rules", about:"Flags suspicious logins in auth logs.", detail:"Parses logs, applies detection rules and writes a triage summary.", link:""},
-    {name:"HomeLab SOC", stack:"Wazuh, VirtualBox", about:"A small detection lab for practising incident response.", detail:"Endpoints send events to a SIEM, where test alerts are investigated.", link:""}
+    {name:"IoT-SoCaaS", stack:"IoT telemetry, Isolation Forest, machine learning · 6 months", about:"Security Operations Center as a Service for IoT environments.", detail:"Centralized monitoring and analysis of IoT telemetry and security events, with Isolation Forest anomaly detection. Worked on reducing false positives and false negatives using ML analysis and real-time feedback.", link:""},
+    {name:"Network Intrusion Detection System", stack:"Network security · 2 months", about:"Identifies and helps mitigate network security threats.", detail:"Designed, implemented and tested the system, reaching about 95% accuracy in testing and validation.", link:""},
+    {name:"Mini Chatbot Assistant", stack:"Python · 1 month", about:"A chatbot and personal computer assistant.", detail:"Sends WhatsApp messages, opens and closes applications, and shuts down or restarts the system.", link:""}
   ],
-  achievements: ["Placed in a Capture The Flag event (add event and rank)","Earned a security certification (add name and year)","Wrote a detection rule set for a home lab"],
-  experience: [{title:"Your role title", org:"Company or internship", when:"Year - Year", points:["What you secured or built","A result you can measure"]}],
-  education: ["Your degree · Your college · Graduation year"],
-  certs: ["Add certifications, e.g. the ones you hold or are studying for"],
-  blogs: [
-    {title:"Reading my first packet capture", body:"Start with the DNS queries. They show who a machine wants to talk to before any data moves.", link:""},
-    {title:"Why LLM apps need threat models", body:"Text from a web page or file can carry instructions. Treat it as untrusted input and limit what the model may do.", link:""}
-  ],
-  links: {email:"", github:"", linkedin:"", website:""}
+  achievements: ["About 95% accuracy in testing of a Network Intrusion Detection System","CGPA 8.3/10 in B.Tech – M.Tech CSE (Cybersecurity), NFSU"],
+  experience: [{title:"Incident Response & Resilience Intern", org:"Deloitte Touche Tohmatsu India LLP", when:"Feb 2026 – Jul 2026", points:[
+    "Supported IR/DF investigation and analysis of live endpoints",
+    "Investigated endpoints with Velociraptor, using VQL to collect, filter and analyze evidence and artifacts",
+    "Developed and refined VQL queries and investigation workflows",
+    "Validated adversarial exposures with OpenAEV to assess controls, attack paths and weaknesses",
+    "Used LogRhythm SIEM for security monitoring, event analysis and investigation support",
+    "Worked with CrowdStrike EDR and Darktrace NDR for endpoint and network threat monitoring"]}],
+  education: ["B.Tech – M.Tech, Computer Science & Engineering (Cybersecurity) · National Forensic Sciences University, Gandhinagar · 2021 – 2026 · CGPA 8.3/10"],
+  certs: ["Fundamentals of Deep Learning","Geodata Processing Using Python"],
+  leadership: ["IEEE Student Member, Gujarat Section · 2022 – 2023","Core Technical Member, Google Developer Students Club, NFSU Gandhinagar · 2021 – 2022"],
+  languages: ["English","Hindi"],
+  blogs: [], // add {title:"", body:"", link:""}
+  links: {
+    email:"avaneesh.pandey2001@gmail.com",
+    linkedin:"https://www.linkedin.com/in/kravanesh/",
+    github:"https://github.com/iap0/",
+    website:"https://iap0.github.io/portfolio/"
+  }
 };
 /* ===== end of details ===== */
 
@@ -93,7 +104,6 @@ const head=t=>add(el("h2","","▌"+t));
 function btn(cmd,label){const b=el("button","cmd",label||cmd);b.type="button";b.onclick=()=>run(cmd);return b}
 function line(...parts){const d=add(el("div","ln"));d.append(...parts);return d}
 function row(a,b){const r=add(el("div","row"));const l=el("div");l.append(a);const v=el("div","ln");v.append(b);r.append(l,v)}
-function sampleNote(){if(ME.sample)say("[SAMPLE DATA: replace with real entries]","al")}
 function link(url){if(!url)return el("span","dim","(add link)");if(!/^(https?:|mailto:)/i.test(url))return el("span","",url);const a=el("a","",url.replace(/^mailto:/,""));a.href=url;a.target="_blank";a.rel="noopener";return a}
 
 const FONT={A:"01110 10001 11111 10001 10001",B:"11110 10001 11110 10001 11110",C:"01111 10000 10000 10000 01111",D:"11110 10001 10001 10001 11110",E:"11111 10000 11110 10000 11111",F:"11111 10000 11110 10000 10000",G:"01111 10000 10011 10001 01111",H:"10001 10001 11111 10001 10001",I:"11111 00100 00100 00100 11111",J:"00111 00010 00010 10010 01100",K:"10010 10100 11000 10100 10010",L:"10000 10000 10000 10000 11111",M:"10001 11011 10101 10001 10001",N:"10001 11001 10101 10011 10001",O:"01110 10001 10001 10001 01110",P:"11110 10001 11110 10000 10000",Q:"01110 10001 10101 10010 01101",R:"11110 10001 11110 10100 10010",S:"01111 10000 01110 00001 11110",T:"11111 00100 00100 00100 00100",U:"10001 10001 10001 10001 01110",V:"10001 10001 10001 01010 00100",W:"10001 10001 10101 11011 10001",X:"10001 01010 00100 01010 10001",Y:"10001 01010 00100 00100 00100",Z:"11111 00010 00100 01000 11111"};
@@ -106,18 +116,20 @@ function pick(list,arg,fn,name){const i=Number(arg)-1;if(list[i])fn(i);else say(
 const hist=[];let hpos=0, rain=false;
 const C={
  help:["List all commands",()=>{head("COMMANDS");Object.entries(C).forEach(([k,v])=>row(btn(k.split(" ")[0],k),v[0]));say("\nKeys: ↑/↓ history · Tab completes · Ctrl+L clears","dim")}],
- summary:["Profile summary",()=>{head("SUMMARY");sampleNote();say(ME.summary);row("role",ME.role);row("location",ME.location)}],
- whoami:["One-line identity",()=>say(`${ME.name} — ${ME.role}`,"hi")],
- skills:["Skills with proficiency",()=>{head("SKILL MATRIX");sampleNote();for(const[g,l]of Object.entries(ME.skills)){say("["+g+"]","hi");l.forEach(([n,v])=>{const m=el("span","meter","■".repeat(v)+"□".repeat(5-v));m.setAttribute("aria-label",v+" of 5");row(n,m)})}}],
- "projects [n]":["List projects, or open one (projects 1)",a=>{if(a)return pick(ME.projects,a,project,"project");head("PROJECTS");sampleNote();ME.projects.forEach((p,i)=>{const c=add(el("div","card"));c.append(btn("projects "+(i+1),`${i+1}. ${p.name}`),el("div","",p.about),el("div","dim",p.stack))})}],
- achievements:["Awards and milestones",()=>{head("ACHIEVEMENTS");sampleNote();ME.achievements.forEach(a=>say("★ "+a))}],
- experience:["Work history",()=>{head("EXPERIENCE");sampleNote();ME.experience.forEach(x=>{say(`${x.title} @ ${x.org}`,"hi");say(x.when,"dim");x.points.forEach(p=>say("  › "+p))})}],
+ summary:["Profile summary",()=>{head("SUMMARY");say(ME.summary);row("name",ME.fullName);row("role",ME.role);row("location",ME.location)}],
+ whoami:["One-line identity",()=>say(`${ME.fullName} — ${ME.role}`,"hi")],
+ skills:["Technical skills",()=>{head("SKILL MATRIX");for(const[g,l]of Object.entries(ME.skills)){say("["+g+"]","hi");say("  "+l.join(" · "))}}],
+ "projects [n]":["List projects, or open one (projects 1)",a=>{if(a)return pick(ME.projects,a,project,"project");head("PROJECTS");ME.projects.forEach((p,i)=>{const c=add(el("div","card"));c.append(btn("projects "+(i+1),`${i+1}. ${p.name}`),el("div","",p.about),el("div","dim",p.stack))})}],
+ achievements:["Awards and milestones",()=>{head("ACHIEVEMENTS");ME.achievements.forEach(a=>say("★ "+a))}],
+ leadership:["Leadership and activities",()=>{head("LEADERSHIP & ACTIVITIES");ME.leadership.forEach(e=>say("› "+e))}],
+ languages:["Spoken languages",()=>{head("LANGUAGES");say(ME.languages.join(" · "))}],
+ experience:["Work history",()=>{head("EXPERIENCE");ME.experience.forEach(x=>{say(`${x.title} @ ${x.org}`,"hi");say(x.when,"dim");x.points.forEach(p=>say("  › "+p))})}],
  education:["Degrees",()=>{head("EDUCATION");ME.education.forEach(e=>say("› "+e))}],
  certs:["Certifications",()=>{head("CERTIFICATIONS");ME.certs.forEach(e=>say("› "+e))}],
- "blogs [n]":["List blog posts, or read one (blogs 2)",a=>{if(a)return pick(ME.blogs,a,blog,"post");head("BLOG");sampleNote();ME.blogs.forEach((b,i)=>line(btn("blogs "+(i+1),`${i+1}. ${b.title}`)))}],
+ "blogs [n]":["List blog posts, or read one (blogs 2)",a=>{if(a)return pick(ME.blogs,a,blog,"post");head("BLOG");if(!ME.blogs.length)say("No posts yet. Check back soon.","dim");ME.blogs.forEach((b,i)=>line(btn("blogs "+(i+1),`${i+1}. ${b.title}`)))}],
  contact:["Email and profile links",()=>{head("CONTACT");for(const[k,v]of Object.entries(ME.links))row(k,link(k==="email"&&v?"mailto:"+v:v))}],
- resume:["Plain-text resume with copy button",()=>{const t=[ME.name,ME.role,ME.location,"",ME.summary,"","SKILLS",...Object.entries(ME.skills).map(([g,l])=>g+": "+l.map(s=>s[0]).join(", ")),"","EXPERIENCE",...ME.experience.map(x=>`${x.title}, ${x.org} (${x.when})`),"","PROJECTS",...ME.projects.map(p=>`${p.name}: ${p.about}`),"","EDUCATION",...ME.education].join("\n");head("RESUME");sampleNote();say(t);const b=el("button","cmd","[copy resume]");b.type="button";b.onclick=()=>{const fail=()=>b.textContent="[copy blocked: select the text above]";try{navigator.clipboard.writeText(t).then(()=>b.textContent="[copied]",fail)}catch{fail()}};line(b)}],
- "ask <question>":["Ask the mini assistant about this portfolio",a=>{if(!a)return say("Try: ask what are your skills","dim");const q=a.toLowerCase();const map=[[/skill|know|tool|python/,"skills"],[/project|built|build/,"projects"],[/contact|email|hire|reach/,"contact"],[/award|achiev|ctf/,"achievements"],[/blog|writ|post/,"blogs"],[/work|experien|job/,"experience"],[/stud|degree|college/,"education"],[/cert/,"certs"],[/who|about/,"summary"]];const hit=map.find(([r])=>r.test(q));if(!hit)return say("assistant> I only match keywords about this portfolio. Try skills, projects or contact.","dim");say(`assistant> routing to "${hit[1]}"`,"dim");exec(hit[1])}],
+ resume:["Plain-text resume with copy button",()=>{const t=[ME.fullName,ME.role,ME.location,...Object.values(ME.links),"",ME.summary,"","SKILLS",...Object.entries(ME.skills).map(([g,l])=>g+": "+l.join(", ")),"","EXPERIENCE",...ME.experience.map(x=>`${x.title}, ${x.org} (${x.when})`),"","PROJECTS",...ME.projects.map(p=>`${p.name}: ${p.about}`),"","EDUCATION",...ME.education,"","CERTIFICATIONS",...ME.certs,"","LEADERSHIP",...ME.leadership,"","LANGUAGES",ME.languages.join(", ")].join("\n");head("RESUME");say(t);const b=el("button","cmd","[copy resume]");b.type="button";b.onclick=()=>{const fail=()=>b.textContent="[copy blocked: select the text above]";try{navigator.clipboard.writeText(t).then(()=>b.textContent="[copied]",fail)}catch{fail()}};line(b)}],
+ "ask <question>":["Ask the mini assistant about this portfolio",a=>{if(!a)return say("Try: ask what are your skills","dim");const q=a.toLowerCase();const map=[[/skill|know|tool|python/,"skills"],[/project|built|build/,"projects"],[/contact|email|hire|reach/,"contact"],[/award|achiev|ctf/,"achievements"],[/blog|writ|post/,"blogs"],[/work|experien|job/,"experience"],[/stud|degree|college/,"education"],[/cert/,"certs"],[/lead|activit|club|ieee/,"leadership"],[/language|speak/,"languages"],[/who|about/,"summary"]];const hit=map.find(([r])=>r.test(q));if(!hit)return say("assistant> I only match keywords about this portfolio. Try skills, projects or contact.","dim");say(`assistant> routing to "${hit[1]}"`,"dim");exec(hit[1])}],
  scan:["Run a playful (simulated) security scan",()=>{head("SIMULATED SCAN");[["22/tcp","ssh","curiosity: open"],["80/tcp","http","portfolio: serving"],["443/tcp","https","learning: always on"],["31337","elite","try: decrypt"]].forEach(r=>row(r[0]+" "+r[1],r[2]));say("No real network was touched.","dim")}],
  decrypt:["Decode a hidden message",()=>{const msg="SECURITY IS A PROCESS, NOT A PRODUCT.";const d=say("","hi");if(calm)return d.textContent=msg;const g="#$%&@*<>/\\01";let n=0;const t=setInterval(()=>{d.textContent=[...msg].map((c,i)=>i<n||c===" "?c:g[Math.random()*g.length|0]).join("");if(n++>msg.length){clearInterval(t);d.textContent=msg}},45)}],
  matrix:["Toggle binary rain background",()=>{rain=!rain;say("binary rain "+(rain?"on":"off"),"dim");if(calm)say("Animation is off because your device asks for reduced motion.","dim")}],
@@ -145,7 +157,7 @@ function run(raw){
  if(out.contains(echo))out.scrollTop+=echo.getBoundingClientRect().top-out.getBoundingClientRect().top-8;
 }
 function welcome(){
- banner();say(ME.role,"hi");say("[ OK ] neural core loaded\n[ OK ] firewall armed\n[ OK ] visitor session established","dim");
+ banner();say(ME.fullName,"hi");say(ME.role,"hi");say("[ OK ] neural core loaded\n[ OK ] firewall armed\n[ OK ] visitor session established","dim");
  line("\nWelcome. Type ",btn("help")," or start with ",btn("summary"),", ",btn("projects")," or ",btn("contact"),".");
 }
 
